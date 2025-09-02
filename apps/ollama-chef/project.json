@@ -57,7 +57,11 @@
           "buildTarget": "ollama-chef:build:development"
         }
       },
-      "defaultConfiguration": "development"
+      "defaultConfiguration": "development",
+      "dependsOn": ["ollama-chef-api:serve"],
+      "options": {
+        "proxyConfig": "apps/ollama-chef/proxy.conf.json"
+      }
     },
     "extract-i18n": {
       "executor": "@angular/build:extract-i18n",
